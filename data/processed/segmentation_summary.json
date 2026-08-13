@@ -1,0 +1,16 @@
+{
+  "statistical_winner": "K-Means, k=2",
+  "operating_model": "K-Means, k=3",
+  "tradeoff": "k=2 has stronger separation (silhouette 0.377); k=3 scores 0.265 but isolates a commercially distinct cancellation-risk group and a low-depth category-entry group. Both views are reported.",
+  "k3_seed_stability_ari": 1.0,
+  "customers_modeled": 82,
+  "customers_excluded_no_commercial_activity": 3,
+  "random_state": 42,
+  "country_handling": "Country is excluded from distance calculations to prevent geography-led clusters; it is retained for post-cluster profiling and activation.",
+  "limitations": [
+    "Synthetic one-year data cannot establish stable real-world behavior or segment migration.",
+    "The operating k=3 view deliberately trades some compactness for commercial actionability.",
+    "Clusters describe similarity; they do not predict response or prove causality.",
+    "Margin, service level, credit, account potential, and campaign response are absent."
+  ]
+}

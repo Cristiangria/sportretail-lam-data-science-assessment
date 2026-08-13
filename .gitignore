@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+tmp/
+*.pyc
+.ipython/
+.jupyter/
+.jupyter-data/
+.jupyter-runtime/
+.matplotlib/
+.mplconfig/
+.coverage
+htmlcov/
+.DS_Store
+Thumbs.db

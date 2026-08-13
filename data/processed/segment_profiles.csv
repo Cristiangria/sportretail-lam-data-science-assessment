@@ -1,0 +1,4 @@
+cluster_id,customers,median_total_value,median_orders,median_aov,median_recency,median_cancel_rate,median_category_breadth,median_ecommerce_share,median_footwear_share,segment,recommended_action
+0,54,40677.305,2.0,20248.629999999997,75.0,0.0,3.5,0.18913589117688162,0.3866753240669393,Growth Core,Scale category expansion and digital reordering; monitor breadth and repeat frequency.
+1,16,52476.675,1.0,33757.895,154.5,0.41666666666666663,3.0,0.0,0.673272366739958,High-Value at Risk,Resolve cancellation and fulfilment friction before acquisition spend; monitor saved value.
+2,12,5892.5,1.0,5572.715,118.0,0.0,1.0,0.0,0.0,Category Entry,Qualify potential and test one adjacent-category offer; monitor second-order conversion.

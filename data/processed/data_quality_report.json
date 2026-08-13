@@ -1,0 +1,68 @@
+{
+  "generated_at_utc": "2026-08-13T06:43:12.790474+00:00",
+  "source_extraction": [
+    {
+      "endpoint": "products",
+      "expected_records": 120,
+      "extracted_records": 120,
+      "pages_requested": 4,
+      "complete": true
+    },
+    {
+      "endpoint": "users",
+      "expected_records": 100,
+      "extracted_records": 100,
+      "pages_requested": 3,
+      "complete": true
+    },
+    {
+      "endpoint": "carts",
+      "expected_records": 200,
+      "extracted_records": 200,
+      "pages_requested": 6,
+      "complete": true
+    }
+  ],
+  "row_reconciliation": {
+    "source_order_lines": 733,
+    "master_table_rows": 733,
+    "complete": true
+  },
+  "missing_values": {
+    "product_stock": 2,
+    "product_rating": 4,
+    "user_email": 3,
+    "order_line_quantity": 12
+  },
+  "duplicates": {
+    "product_id": 0,
+    "product_business_key": 0,
+    "user_id": 0,
+    "order_id": 0,
+    "order_line_key": 0
+  },
+  "documentation_reconciliation": {
+    "readme_claim": "Approximately three duplicate products are expected.",
+    "observed_result": "Zero duplicates found by product ID, SKU, or documented commercial key.",
+    "decision": "No products removed; deleting unobserved duplicates would create arbitrary data loss.",
+    "likely_generator_explanation": "Copied products are appended after the requested catalog size is reached and are then removed by final list truncation. This explains the documentation mismatch but is not used as a substitute for payload validation.",
+    "defined_but_unobserved_category": "Team Sports is defined by the generator but absent from the delivered API catalog."
+  },
+  "referential_integrity": {
+    "unknown_user_references": 0,
+    "unknown_product_references": 0
+  },
+  "validity": {
+    "required_columns_present": true,
+    "negative_unit_prices": 0,
+    "negative_quantities": 0,
+    "revenue_formula_mismatches": 0
+  },
+  "cleaning_decisions": [
+    "Missing quantities are retained, flagged, and assigned null revenue; no sales volume is imputed.",
+    "Order-line price is the transactional unit price; catalog price is retained only as a reconciliation attribute.",
+    "Cancelled orders remain in the master table and are separated from realized and open-pipeline value.",
+    "Missing product stock, rating, and user email are preserved because they are not required for revenue calculations.",
+    "Duplicate checks are executed and reported; no record is removed without an observed duplicate and explicit rule."
+  ]
+}
